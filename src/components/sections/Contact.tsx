@@ -70,17 +70,14 @@ export function Contact() {
     setErrorMessage("");
 
     try {
-      // Simulate API call - replace with actual fetch to /api/contact
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
+      // Static export: mailto fallback (swap for Formspree/Resend when backend is available)
+      const subject = encodeURIComponent(`Consulta Constructer — ${data.projectType}`);
+      const body = encodeURIComponent(
+        `Nombre: ${data.name}\nEmail: ${data.email}\nTipo: ${data.projectType}\n\n${data.message}`
+      );
+      window.location.href = `mailto:hola@constructer.com?subject=${subject}&body=${body}`;
 
-      if (!response.ok) {
-        throw new Error("Error al enviar el formulario");
-      }
-
+      await new Promise((resolve) => setTimeout(resolve, 400));
       setSubmitStatus("success");
       reset();
     } catch (error) {
