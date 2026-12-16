@@ -11,7 +11,7 @@ import Link from "next/link";
 gsap.registerPlugin(ScrollTrigger);
 
 export function Hero() {
-  const heroRef = useRef<HTMLSectionElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
   const parallaxImgRef = useRef<HTMLImageElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const subtitleRef = useRef<HTMLParagraphElement>(null);

@@ -12,7 +12,7 @@ import Link from "next/link";
 gsap.registerPlugin(ScrollTrigger);
 
 export function FeaturedProject() {
-  const sectionRef = useRef<HTMLSectionElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const pinWrapRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);

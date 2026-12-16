@@ -1,31 +1,40 @@
 "use client";
 
-import { type HTMLAttributes, forwardRef } from "react";
+import {
+  createElement,
+  forwardRef,
+  type ElementType,
+  type HTMLAttributes,
+  type ReactNode,
+} from "react";
 import { cn } from "@/lib/utils";
 
+type TypographyVariant =
+  | "display-lg"
+  | "display-lg-mobile"
+  | "display-md"
+  | "display-md-mobile"
+  | "headline-lg"
+  | "headline-lg-mobile"
+  | "headline-md"
+  | "title-lg"
+  | "title-md"
+  | "body-lg"
+  | "body-md"
+  | "label-lg"
+  | "label-sm"
+  | "stat-lg"
+  | "stat-lg-mobile"
+  | "stat-md";
+
 export interface TypographyProps extends HTMLAttributes<HTMLElement> {
-  variant?:
-    | "display-lg"
-    | "display-lg-mobile"
-    | "display-md"
-    | "display-md-mobile"
-    | "headline-lg"
-    | "headline-lg-mobile"
-    | "headline-md"
-    | "title-lg"
-    | "title-md"
-    | "body-lg"
-    | "body-md"
-    | "label-lg"
-    | "label-sm"
-    | "stat-lg"
-    | "stat-lg-mobile"
-    | "stat-md";
-  as?: keyof JSX.IntrinsicElements;
+  variant?: TypographyVariant;
+  as?: ElementType;
   className?: string;
+  children?: ReactNode;
 }
 
-const variantClasses: Record<TypographyProps["variant"], string> = {
+const variantClasses: Record<TypographyVariant, string> = {
   "display-lg": "font-display text-display-lg",
   "display-lg-mobile": "font-display text-display-lg-mobile",
   "display-md": "font-display text-display-md",
@@ -44,18 +53,16 @@ const variantClasses: Record<TypographyProps["variant"], string> = {
   "stat-md": "font-stat text-stat-md tabular-nums",
 };
 
-const defaultVariant = "body-md";
-
 const Typography = forwardRef<HTMLElement, TypographyProps>(
-  ({ variant = defaultVariant, as: Component = "p", className, children, ...props }, ref) => {
-    return (
-      <Component
-        ref={ref}
-        className={cn(variantClasses[variant], className)}
-        {...props}
-      >
-        {children}
-      </Component>
+  ({ variant = "body-md", as = "p", className, children, ...props }, ref) => {
+    return createElement(
+      as,
+      {
+        ref,
+        className: cn(variantClasses[variant], className),
+        ...props,
+      },
+      children
     );
   }
 );
@@ -64,7 +71,6 @@ Typography.displayName = "Typography";
 
 export { Typography };
 
-// Convenience components
 export const Display = forwardRef<HTMLElement, Omit<TypographyProps, "variant">>(
   ({ className, children, ...props }, ref) => (
     <Typography ref={ref} variant="display-lg" className={className} {...props}>

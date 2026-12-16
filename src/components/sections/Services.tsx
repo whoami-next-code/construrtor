@@ -9,7 +9,7 @@ import { Typography } from "@/components/ui/Typography";
 gsap.registerPlugin(ScrollTrigger);
 
 export function Services() {
-  const sectionRef = useRef<HTMLSectionElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
 

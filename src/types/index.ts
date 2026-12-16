@@ -1,3 +1,5 @@
+import type React from "react";
+
 // Button Types
 export type ButtonVariant = "primary" | "secondary" | "icon" | "with-icon";
 export type ButtonSize = "sm" | "md" | "lg";
@@ -154,7 +156,7 @@ export interface TextRevealProps {
   duration?: number;
   stagger?: number;
   className?: string;
-  as?: keyof JSX.IntrinsicElements;
+  as?: React.ElementType;
 }
 
 export interface ParallaxProps {

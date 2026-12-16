@@ -1,10 +1,11 @@
 "use client";
 
-import Image from "next/image";
-import { type ImgHTMLAttributes, forwardRef } from "react";
+import NextImage, { type ImageProps as NextImageProps } from "next/image";
+import { forwardRef, type Ref } from "react";
 import { cn } from "@/lib/utils";
 
-export interface OptimizedImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "alt"> {
+export interface OptimizedImageProps
+  extends Omit<NextImageProps, "alt" | "src" | "objectFit" | "objectPosition"> {
   src: string;
   alt: string;
   priority?: boolean;
@@ -15,6 +16,9 @@ export interface OptimizedImageProps extends Omit<ImgHTMLAttributes<HTMLImageEle
   objectFit?: "cover" | "contain" | "fill" | "none" | "scale-down";
   objectPosition?: string;
 }
+
+const blurDataURL =
+  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
 
 const OptimizedImage = forwardRef<HTMLImageElement, OptimizedImageProps>(
   (
@@ -28,6 +32,8 @@ const OptimizedImage = forwardRef<HTMLImageElement, OptimizedImageProps>(
       aspectRatio,
       objectFit = "cover",
       objectPosition = "center",
+      width,
+      height,
       ...props
     },
     ref
@@ -50,9 +56,9 @@ const OptimizedImage = forwardRef<HTMLImageElement, OptimizedImageProps>(
       return (
         <div
           className={cn(wrapperStyles, "absolute inset-0 h-full w-full")}
-          ref={ref as React.Ref<HTMLDivElement>}
+          ref={ref as Ref<HTMLDivElement>}
         >
-          <Image
+          <NextImage
             src={src}
             alt={alt}
             fill
@@ -60,7 +66,7 @@ const OptimizedImage = forwardRef<HTMLImageElement, OptimizedImageProps>(
             sizes={sizes}
             className={imageStyles}
             placeholder="blur"
-            blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+            blurDataURL={blurDataURL}
             {...props}
           />
         </div>
@@ -68,15 +74,17 @@ const OptimizedImage = forwardRef<HTMLImageElement, OptimizedImageProps>(
     }
 
     return (
-      <Image
+      <NextImage
         ref={ref}
         src={src}
         alt={alt}
+        width={typeof width === "number" ? width : Number(width) || 1200}
+        height={typeof height === "number" ? height : Number(height) || 800}
         priority={priority}
         sizes={sizes}
         className={cn(imageStyles, className)}
         placeholder="blur"
-        blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+        blurDataURL={blurDataURL}
         {...props}
       />
     );
